@@ -1,0 +1,591 @@
+{
+  "types": [
+    {
+      "id": 0,
+      "type": {
+        "path": [
+          "scale_codec_producer",
+          "SensorReading"
+        ],
+        "def": {
+          "composite": {
+            "fields": [
+              {
+                "name": "device_id",
+                "type": 1,
+                "typeName": "u32"
+              },
+              {
+                "name": "sequence",
+                "type": 3,
+                "typeName": "u64"
+              },
+              {
+                "name": "uptime_ms",
+                "type": 3,
+                "typeName": "u64"
+              },
+              {
+                "name": "samples",
+                "type": 5,
+                "typeName": "Vec<SensorSample>"
+              },
+              {
+                "name": "status",
+                "type": 10,
+                "typeName": "DeviceStatus"
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": 1,
+      "type": {
+        "def": {
+          "compact": {
+            "type": 2
+          }
+        }
+      }
+    },
+    {
+      "id": 2,
+      "type": {
+        "def": {
+          "primitive": "u32"
+        }
+      }
+    },
+    {
+      "id": 3,
+      "type": {
+        "def": {
+          "compact": {
+            "type": 4
+          }
+        }
+      }
+    },
+    {
+      "id": 4,
+      "type": {
+        "def": {
+          "primitive": "u64"
+        }
+      }
+    },
+    {
+      "id": 5,
+      "type": {
+        "def": {
+          "sequence": {
+            "type": 6
+          }
+        }
+      }
+    },
+    {
+      "id": 6,
+      "type": {
+        "path": [
+          "scale_codec_producer",
+          "SensorSample"
+        ],
+        "def": {
+          "composite": {
+            "fields": [
+              {
+                "name": "channel",
+                "type": 7,
+                "typeName": "SensorChannel"
+              },
+              {
+                "name": "value",
+                "type": 8,
+                "typeName": "Measurement"
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": 7,
+      "type": {
+        "path": [
+          "scale_codec_producer",
+          "SensorChannel"
+        ],
+        "def": {
+          "variant": {
+            "variants": [
+              {
+                "name": "BatteryMillivolts",
+                "index": 0
+              },
+              {
+                "name": "BoardTemperatureCentiC",
+                "index": 1
+              },
+              {
+                "name": "HumidityPermille",
+                "index": 2
+              },
+              {
+                "name": "PressurePascal",
+                "index": 3
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": 8,
+      "type": {
+        "path": [
+          "scale_codec_producer",
+          "Measurement"
+        ],
+        "def": {
+          "variant": {
+            "variants": [
+              {
+                "name": "Unsigned",
+                "fields": [
+                  {
+                    "type": 1,
+                    "typeName": "u32"
+                  }
+                ],
+                "index": 0
+              },
+              {
+                "name": "Signed",
+                "fields": [
+                  {
+                    "type": 9,
+                    "typeName": "i32"
+                  }
+                ],
+                "index": 1
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": 9,
+      "type": {
+        "def": {
+          "primitive": "i32"
+        }
+      }
+    },
+    {
+      "id": 10,
+      "type": {
+        "path": [
+          "scale_codec_producer",
+          "DeviceStatus"
+        ],
+        "def": {
+          "variant": {
+            "variants": [
+              {
+                "name": "Online",
+                "index": 0
+              },
+              {
+                "name": "Calibrating",
+                "fields": [
+                  {
+                    "name": "percent",
+                    "type": 11,
+                    "typeName": "u8"
+                  }
+                ],
+                "index": 1
+              },
+              {
+                "name": "Sleeping",
+                "fields": [
+                  {
+                    "name": "wake_in_ms",
+                    "type": 1,
+                    "typeName": "u32"
+                  }
+                ],
+                "index": 2
+              },
+              {
+                "name": "Fault",
+                "fields": [
+                  {
+                    "name": "code",
+                    "type": 12,
+                    "typeName": "u16"
+                  },
+                  {
+                    "name": "fatal",
+                    "type": 14,
+                    "typeName": "bool"
+                  }
+                ],
+                "index": 3
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": 11,
+      "type": {
+        "def": {
+          "primitive": "u8"
+        }
+      }
+    },
+    {
+      "id": 12,
+      "type": {
+        "def": {
+          "compact": {
+            "type": 13
+          }
+        }
+      }
+    },
+    {
+      "id": 13,
+      "type": {
+        "def": {
+          "primitive": "u16"
+        }
+      }
+    },
+    {
+      "id": 14,
+      "type": {
+        "def": {
+          "primitive": "bool"
+        }
+      }
+    },
+    {
+      "id": 15,
+      "type": {
+        "path": [
+          "scale_codec_producer",
+          "DeviceConfig"
+        ],
+        "def": {
+          "composite": {
+            "fields": [
+              {
+                "name": "device_id",
+                "type": 1,
+                "typeName": "u32"
+              },
+              {
+                "name": "sample_interval_ms",
+                "type": 1,
+                "typeName": "u32"
+              },
+              {
+                "name": "radio_tx_power_dbm",
+                "type": 16,
+                "typeName": "i16"
+              },
+              {
+                "name": "enabled_channels",
+                "type": 17,
+                "typeName": "Vec<SensorChannel>"
+              },
+              {
+                "name": "reporting",
+                "type": 18,
+                "typeName": "ReportingMode"
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": 16,
+      "type": {
+        "def": {
+          "primitive": "i16"
+        }
+      }
+    },
+    {
+      "id": 17,
+      "type": {
+        "def": {
+          "sequence": {
+            "type": 7
+          }
+        }
+      }
+    },
+    {
+      "id": 18,
+      "type": {
+        "path": [
+          "scale_codec_producer",
+          "ReportingMode"
+        ],
+        "def": {
+          "variant": {
+            "variants": [
+              {
+                "name": "Periodic",
+                "index": 0
+              },
+              {
+                "name": "Threshold",
+                "fields": [
+                  {
+                    "name": "delta",
+                    "type": 8,
+                    "typeName": "Measurement"
+                  }
+                ],
+                "index": 1
+              },
+              {
+                "name": "OnDemand",
+                "index": 2
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": 19,
+      "type": {
+        "path": [
+          "scale_codec_producer",
+          "TelemetryFrame"
+        ],
+        "def": {
+          "composite": {
+            "fields": [
+              {
+                "name": "device_id",
+                "type": 1,
+                "typeName": "u32"
+              },
+              {
+                "name": "frame_counter",
+                "type": 3,
+                "typeName": "u64"
+              },
+              {
+                "name": "reading",
+                "type": 0,
+                "typeName": "SensorReading"
+              },
+              {
+                "name": "events",
+                "type": 20,
+                "typeName": "Vec<DeviceEvent>"
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": 20,
+      "type": {
+        "def": {
+          "sequence": {
+            "type": 21
+          }
+        }
+      }
+    },
+    {
+      "id": 21,
+      "type": {
+        "path": [
+          "scale_codec_producer",
+          "DeviceEvent"
+        ],
+        "def": {
+          "variant": {
+            "variants": [
+              {
+                "name": "Boot",
+                "fields": [
+                  {
+                    "name": "reason",
+                    "type": 22,
+                    "typeName": "BootReason"
+                  }
+                ],
+                "index": 0
+              },
+              {
+                "name": "ConfigApplied",
+                "fields": [
+                  {
+                    "name": "version",
+                    "type": 1,
+                    "typeName": "u32"
+                  }
+                ],
+                "index": 1
+              },
+              {
+                "name": "LowBattery",
+                "fields": [
+                  {
+                    "name": "millivolts",
+                    "type": 12,
+                    "typeName": "u16"
+                  }
+                ],
+                "index": 2
+              },
+              {
+                "name": "FirmwareUpdate",
+                "fields": [
+                  {
+                    "type": 23,
+                    "typeName": "FirmwareCommand"
+                  }
+                ],
+                "index": 3
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": 22,
+      "type": {
+        "path": [
+          "scale_codec_producer",
+          "BootReason"
+        ],
+        "def": {
+          "variant": {
+            "variants": [
+              {
+                "name": "PowerOn",
+                "index": 0
+              },
+              {
+                "name": "Watchdog",
+                "index": 1
+              },
+              {
+                "name": "BrownOut",
+                "index": 2
+              },
+              {
+                "name": "SoftwareReset",
+                "index": 3
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": 23,
+      "type": {
+        "path": [
+          "scale_codec_producer",
+          "FirmwareCommand"
+        ],
+        "def": {
+          "variant": {
+            "variants": [
+              {
+                "name": "Begin",
+                "fields": [
+                  {
+                    "name": "version_major",
+                    "type": 11,
+                    "typeName": "u8"
+                  },
+                  {
+                    "name": "version_minor",
+                    "type": 11,
+                    "typeName": "u8"
+                  },
+                  {
+                    "name": "image_size",
+                    "type": 1,
+                    "typeName": "u32"
+                  }
+                ],
+                "index": 0
+              },
+              {
+                "name": "Chunk",
+                "fields": [
+                  {
+                    "name": "offset",
+                    "type": 1,
+                    "typeName": "u32"
+                  },
+                  {
+                    "name": "data",
+                    "type": 24,
+                    "typeName": "Vec<u8>"
+                  }
+                ],
+                "index": 1
+              },
+              {
+                "name": "Commit",
+                "index": 2
+              },
+              {
+                "name": "Abort",
+                "fields": [
+                  {
+                    "name": "reason",
+                    "type": 25,
+                    "typeName": "String"
+                  }
+                ],
+                "index": 3
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": 24,
+      "type": {
+        "def": {
+          "sequence": {
+            "type": 11
+          }
+        }
+      }
+    },
+    {
+      "id": 25,
+      "type": {
+        "def": {
+          "primitive": "str"
+        }
+      }
+    }
+  ]
+}
