@@ -1,0 +1,14 @@
+[package]
+name = "scale-codec-consumer"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+parity-scale-codec.workspace = true
+
+[build-dependencies]
+prettyplease.workspace = true
+scale-info = { workspace = true, features = ["serde"] }
+scale-typegen.workspace = true
+serde_json.workspace = true
+syn.workspace = true

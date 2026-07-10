@@ -1,0 +1,11 @@
+[package]
+name = "scale-codec-producer"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+parity-scale-codec.workspace = true
+postcard.workspace = true
+scale-info.workspace = true
+serde.workspace = true
+serde_json.workspace = true
